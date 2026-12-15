@@ -1,6 +1,6 @@
 <p align="center"><a href="https://pumpgtm.com"><img src="assets/banner.png" alt="PumpGTM" width="100%"></a></p>
 
-<h1 align="center">PumpGTM MCP server</h1>
+<h1 align="center">PumpGTM skills and MCP server</h1>
 
 <p align="center"><b>Run LinkedIn, email and X outreach from any AI agent.</b><br>
 PumpGTM finds the buyers showing intent this week, drafts and sends the outreach from your own accounts inside each platform's limits, and hands every reply back to a human. This is the public reference for the hosted MCP server at <code>https://mcp.pumpgtm.com/mcp</code>.</p>
@@ -8,7 +8,7 @@ PumpGTM finds the buyers showing intent this week, drafts and sends the outreach
 <p align="center">
 <a href="https://pumpgtm.com/docs/mcp"><img alt="Docs" src="https://img.shields.io/badge/docs-pumpgtm.com%2Fdocs%2Fmcp-2f5cff"></a>
 <a href="https://modelcontextprotocol.io"><img alt="MCP" src="https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20OAuth%202.1-000000"></a>
-<a href="tools.json"><img alt="Tools" src="https://img.shields.io/badge/tools-34-1f883d"></a>
+<a href="tools.json"><img alt="Tools" src="https://img.shields.io/badge/tools-reference-2f5cff"></a>
 <a href="https://github.com/pumpgtm/pumpgtm-api"><img alt="REST API" src="https://img.shields.io/badge/REST%20API-OpenAPI%203.1-6f42c1"></a>
 <a href="https://pumpgtm.com/yc"><img alt="Backed by Y Combinator" src="https://img.shields.io/badge/Backed%20by-Y%20Combinator-F26522"></a>
 <a href="https://pumpgtm.com/blog/ai-founder-led-outbound-system"><img alt="Runs outbound for 10+ YC companies" src="https://img.shields.io/badge/runs%20outbound%20for-10%2B%20YC%20companies-F26522"></a>
@@ -18,6 +18,37 @@ PumpGTM finds the buyers showing intent this week, drafts and sends the outreach
 <p align="center">
 <a href="https://pumpgtm.com/docs/quickstart">Quickstart</a> · <a href="https://pumpgtm.com/docs/mcp">Docs</a> · <a href="tools.json">tools.json</a> · <a href="https://github.com/pumpgtm/pumpgtm-api">REST API</a> · <a href="https://pumpgtm.com/mcp/platforms">Platforms and agencies</a> · <a href="https://www.youtube.com/@pumpgtm">YouTube</a>
 </p>
+
+## Install the skills
+
+Bring PumpGTM’s 15 open-source GTM skills into Claude Code, Codex, Cursor or another supported agent. Start in the project where you want to use them. The [skills CLI](https://github.com/vercel-labs/skills) requires Git, Node.js 22.20 or later, and npm.
+
+```sh
+npx skills add pumpgtm/pumpgtm-mcp
+```
+
+Choose the skills, your agent and **Project** when prompted. For one skill, run `npx skills add pumpgtm/pumpgtm-mcp --skill pumpgtm-buyer-signals`. To see what installed, run `npx skills list` in the same directory, then open a fresh agent session in that project.
+
+**Try it with sample notes.** This example uses only what you supply and needs no PumpGTM account.
+
+> Use pumpgtm-buyer-signals. We sell invoice reconciliation software. One customer spends Fridays matching invoices to purchase orders. Another processes eight invoices a month by hand. Give me one fit rule, one exclusion and one question to validate with the next buyer.
+
+You should get a proposed rule about recurring reconciliation work, an exclusion to test for low-volume teams and a question about time spent matching invoices. The agent should label the assumptions behind each.
+
+| Start with | Use it for |
+| --- | --- |
+| [Market intelligence](skills/pumpgtm-market-intelligence/SKILL.md) | Compare existing alternatives using dated evidence. |
+| [Buyer signals](skills/pumpgtm-buyer-signals/SKILL.md) | Decide which customer segment to pursue first. |
+| [Find buyers](skills/find-buyers/SKILL.md) | Run a scoped workspace search and review each match. |
+| [Handle replies](skills/handle-replies/SKILL.md) | Read replies and review an answer for each prospect. |
+
+[All 15 skills and contribution guide](skills/README.md) · [Search the catalog and copy a prompt](https://pumpgtm.com/skills)
+
+**Using a chat assistant?** Open a skill in the catalog and choose **Copy skill**. Paste it into the chat with your own product and customer notes. Planning prompts include their workbook. You can also [download the four planning folders](https://pumpgtm.com/skills/pumpgtm-gtm-skills.zip).
+
+**For workspace skills**, [connect the hosted MCP server](#connect), sign in to the intended workspace, then ask “Use get_workspace to show the workspace and connected accounts.” This read-only first check confirms which workspace your agent can see. Discovery and enrichment can use workspace Energy. Review the exact audience and messages before approving live outreach.
+
+**If a skill is missing**, check the project directory and the agent selected during installation. Run `npx skills add pumpgtm/pumpgtm-mcp --list` to inspect the source package. If the skill loads but workspace tools are missing, complete the MCP connection separately.
 
 ## What your agent is driving
 
@@ -72,16 +103,45 @@ await client.connect(
     requestInit: { headers: { Authorization: "Bearer YOUR_WORKSPACE_KEY" } },
   }),
 );
-const { tools } = await client.listTools(); // up to 38 tools, depending on the workspace's features
+const { tools } = await client.listTools(); // available tools depend on the workspace
 ```
 
 ChatGPT (until the PumpGTM listing is approved in the ChatGPT directory; Developer mode is no longer needed): open **Plugins** (chatgpt.com/plugins), click **+** and choose **Add custom MCP server**. Name it PumpGTM, paste `https://mcp.pumpgtm.com/mcp` as the Server URL, keep OAuth, click **I understand and want to continue**, then **Create as a plugin**. Open your personal plugins (chatgpt.com/plugins?view=personal), open PumpGTM and click **+** to install it, then sign in to PumpGTM and allow the connection. In a chat, type @PumpGTM and ask it to find buyers.
 
-Claude Code: `claude mcp add --transport http pumpgtm https://mcp.pumpgtm.com/mcp`, then run `/mcp` (or `claude mcp login pumpgtm`) and sign in. Codex: `codex mcp add pumpgtm --url https://mcp.pumpgtm.com/mcp` then `codex mcp login pumpgtm`. Cursor: add a server with only the URL and sign in when it asks. Cline: add `"pumpgtm": { "type": "streamableHttp", "url": "https://mcp.pumpgtm.com/mcp" }` under `mcpServers` in `cline_mcp_settings.json` and sign in when it asks. Grok: at grok.com/connectors choose New Connector, then Custom, paste `https://mcp.pumpgtm.com/mcp`, and sign in (works on the free plan).
+### Claude Code
+
+In your project terminal, add the server. Start Claude Code in the same directory, enter `/mcp`, select **pumpgtm**, choose **Authenticate** and complete sign-in.
+
+```sh
+claude mcp add --transport http pumpgtm https://mcp.pumpgtm.com/mcp
+```
+
+### Codex
+
+Run both commands in your terminal and complete the OAuth sign-in. Start a fresh Codex session and use `/mcp` to see the connection.
+
+```sh
+codex mcp add pumpgtm --url https://mcp.pumpgtm.com/mcp
+codex mcp login pumpgtm
+```
+
+### Cursor
+
+Add the following server under `mcpServers` in your project's `.cursor/mcp.json`. Preserve any existing server entries. Open MCP settings, select PumpGTM and complete the connection.
+
+```json
+{
+  "mcpServers": {
+    "pumpgtm": { "url": "https://mcp.pumpgtm.com/mcp" }
+  }
+}
+```
+
+For Cline and other clients, see the [client setup guide](https://pumpgtm.com/mcp). After signing in, ask your agent to call `get_workspace` and identify the workspace before running a search.
 
 ## Install as a plugin
 
-The PumpGTM plugin bundles this server with five skills: write a cold message, make a message sound human, find buyers, handle replies, and look up a person. In Claude Code:
+To install the hosted connection and the skill collection together in Claude Code, run the following in a Claude Code session.
 
 ```
 /plugin marketplace add pumpgtm/pumpgtm-mcp
@@ -90,13 +150,7 @@ The PumpGTM plugin bundles this server with five skills: write a cold message, m
 
 Then run `/mcp` and sign in to PumpGTM. The plugin's manifest, skills and server config live in [github.com/pumpgtm/pumpgtm-mcp](https://github.com/pumpgtm/pumpgtm-mcp).
 
-In Codex:
-
-```
-codex plugin marketplace add pumpgtm/pumpgtm-mcp
-codex plugin add pumpgtm@pumpgtm
-codex mcp login pumpgtm
-```
+In Codex, [install the skills](#install-the-skills) and [add the hosted connection](#codex).
 
 In Gemini CLI:
 
@@ -113,7 +167,7 @@ Then run `/mcp auth pumpgtm` and sign in.
 - Errors return `isError: true` and `{ status, retryable, changed, message, details }`. `changed: false` means nothing was written. A missing object returns code `resource_not_found`.
 - Tools that write take a `requestId`: 8 to 120 characters of letters, digits, `. _ : -`, starting with a letter or digit. It is an idempotency key. Use a fresh one per call; reuse one only to retry the same call.
 - Metered workspaces use Energy at the current prices returned by `energy`. `get_workspace` returns `energy` with the monthly allowance, used and remaining, and `find_people` refuses with `energy_exhausted` when a run would exceed it. Workspaces without Energy see no such field. See [Energy](https://pumpgtm.com/docs/api#energy).
-- Nothing reaches LinkedIn, email or X until a person approves it. `find_people`, `review_people`, `save_sequence_draft` and `add_leads` never send. Sending starts with `set_sequence_status` `active` on an approved sequence, and each reply is answered only through `decide_reply`.
+- Saving a sequence draft contacts nobody. Approving its exact revision makes it live. Adding people to a live sequence schedules its steps, and the direct LinkedIn post-engager action can enroll the post audience immediately. Show the audience and copy before those actions.
 
 ## Tool permissions
 
@@ -188,7 +242,7 @@ Reporting: `get_workspace` (`view: "summary"` for the funnel and account pacing,
 Tools scheduled for removal say so in their description for at least 90 days before leaving `tools/list`. There is no fixed rate limit on the MCP server today; discovery is paced by each workspace's daily provider budget.
 
 <details>
-<summary><b>Tool reference: all 38 tools, arguments and modes</b> (generated from the live <code>tools/list</code>)</summary>
+<summary><b>Tool reference: tools, arguments and modes</b> (generated from the live <code>tools/list</code>)</summary>
 
 ## Tool reference
 
