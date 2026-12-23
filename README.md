@@ -2,6 +2,8 @@
 
 <h1 align="center">PumpGTM skills and MCP server</h1>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pumpgtm-pumpgtm-mcp-7a1f6506/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pumpgtm-pumpgtm-mcp-7a1f6506)
+
 <p align="center"><b>Run LinkedIn, email and X outreach from any AI agent.</b><br>
 PumpGTM finds the buyers showing intent this week, drafts and sends the outreach from your own accounts inside each platform's limits, and hands every reply back to a human. This is the public reference for the hosted MCP server at <code>https://mcp.pumpgtm.com/mcp</code>.</p>
 
