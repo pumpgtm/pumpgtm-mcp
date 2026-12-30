@@ -160,6 +160,10 @@ gemini extensions install https://github.com/pumpgtm/pumpgtm-mcp
 
 Then run `/mcp auth pumpgtm` and sign in.
 
+## Company and website lookups in preview
+
+[See the seven tools and their inputs](preview/README.md) for company domains, enrichment, search, job openings, website sources, page text and pricing. Use [the preview schemas](preview/tools.json) for development and `tools/list` to check your workspace.
+
 ## How results come back
 
 - Every tool result is one MCP `content` block of type `text` whose `text` is a JSON string, and the same object in `structuredContent`. Parse the JSON.
@@ -246,7 +250,7 @@ Tools scheduled for removal say so in their description for at least 90 days bef
 
 ## Tool reference
 
-Generated from the live `tools/list` on 2026-11-10: 69 tools. "Read only" tools never write. Feature-gated groups return a structured error on workspaces without that feature. Every tool also takes an optional `workspaceId`: a Team owner uses it to act on one of their workspaces; omit it for your own.
+The [published schema](https://pumpgtm.com/mcp/tools.json) lists 70 tools. Call `tools/list` to see which tools your connection can use. Team owners can pass `workspaceId` to select a managed workspace. Omit it to use your own.
 
 ## Start here
 
@@ -263,6 +267,14 @@ Start here: what works right away, what is connected, what is running and what t
 | `actions` | array of `resolve`, `invite`, `invite_withdrawn`, `accepted`, `like`, `message`, `followup`, `reply_detected`, `view_profile`, `endorse`, `comment`, `tool_prepare`, `enrich`, `meeting_invited`, `reply_drafted`, `reply_sent`, `reply_dismissed`, `reply_snoozed`, `sequence_started`, `sequence_contact`, `sequence_contact_attempt`, `sequence_contact_cancelled`, `reply_check`, `sequence_stopped`, `meeting_booked`, `meeting_no_show`, `meeting_synced`, `manual_override`, `x_dm`, `x_follow`, `x_like`, `x_follow_back`, `x_unfollow`, `x_repost`, `x_lookup_cached`, `memory_search`, `x_follow_back_scan`, `x_credit_balance`, `x_reply_subscription`, `x_follow_event`, `x_auto_accept`, `instagram_dm`, `instagram_comment`, `instagram_unlock`, `whatsapp_dm`, `track_unavailable`, `track_done`, `ad_campaign_architected`, `ad_campaign_saved`, `ad_creative_generated`, `ad_budget_revised`, `ad_approval_requested`, `ad_campaign_approved`, `ad_campaign_published_paused`, `linkedin_search`, `post_engagement_read`, `activity_check`, `web_pages_read`, `email_found`, `email_campaign_created`, `email_campaign_added`, `email_sent`, `email_replied`, `email_auto_reply`, `email_skipped`, `email_bounced`, `email_unsubscribed`, `hubspot_reply_logged`, `email_click`, `testimonial_submitted`, `sequence_people_added`, `lead_moved`, `sequence_status_changed`, `lead_replenishment_enabled`, `lead_replenishment_disabled`, `recovery_eligible`, `recovery_matched`, `recovery_enrolled`, `recovery_review`, `recovery_invite_sent`, `recovery_invite_accepted`, `recovery_message_sent`, `recovery_reply_detected`, `recovery_suppressed`, `workspace_access_invited`, `workspace_access_granted`, `workspace_access_revoked`, `engine_run`, `linkedin_connect`, `error` | view=activity only: the action types to list, such as invite, accepted or message. Omit for every action. |
 | `outcome` | `ok`, `failed`, `skipped` | view=activity only: list only actions that ended this way. Omit for every outcome. |
 | `limit` | integer | default `100`. range 1 to 500. view=activity only: how many of the newest matching actions to list; count still reports the full total. |
+
+### get_linkedin_inmail_credits (read only)
+
+One live, read-only InMail balance check for a LinkedIn sender. Use the sender UUID from get_workspace channels.linkedin.data.senders.items[].id. Returns Premium, Recruiter and Sales Navigator balances separately; null means no balance supplied, never zero. Does not enable InMail, reserve credits or send anything. Only call when the customer asks about credits; ordinary workspace reads use saved account details and proxyCountry without a live check.
+
+| Argument | Type | Notes |
+|---|---|---|
+| `accountId` | uuid | required. LinkedIn sender UUID in this workspace, from get_workspace. |
 
 ### energy (read only)
 

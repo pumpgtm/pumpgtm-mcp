@@ -16681,7 +16681,7 @@
                   "instagram_dm",
                   "branch"
                 ],
-                "description": "The step type: connect, message, engage and inmail (LinkedIn), email, x_dm and x_engage (X), instagram_dm, or branch (graph only). InMail steps need the linkedin_inmail flag and a graph, take a subject (200 characters) and messageTmpl (2000) and no connection request; LinkedIn subscription and credit limits apply."
+                "description": "The step type: connect, message, engage and inmail (LinkedIn), email, x_dm and x_engage (X), instagram_dm, or branch (graph only). InMail must be available for this workspace; contact PumpGTM support if unavailable. InMail uses a graph, takes a subject (200 characters) and messageTmpl (2000) and needs no connection request; LinkedIn subscription and credit limits apply."
               },
               "sendIf": {
                 "description": "X DM steps only: send only to people who followed the account back after an earlier x_engage follow step, or only to people who did not (their DM lands in Message Requests). Omit to DM everyone on the step.",
@@ -17771,6 +17771,39 @@
         "outcome"
       ],
       "additionalProperties": {}
+    }
+  },
+  {
+    "name": "get_linkedin_inmail_credits",
+    "title": "Read a sender's InMail credits",
+    "description": "One live, read-only InMail balance check for a LinkedIn sender. Use the sender UUID from get_workspace channels.linkedin.data.senders.items[].id. Returns Premium, Recruiter and Sales Navigator balances separately; null means no balance supplied, never zero. Does not enable InMail, reserve credits or send anything. Only call when the customer asks about credits; ordinary workspace reads use saved account details and proxyCountry without a live check.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "accountId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "description": "LinkedIn sender UUID in this workspace, from get_workspace."
+        },
+        "workspaceId": {
+          "description": "A teammate's workspace you may manage: an active workspace ID from list_team_workspaces. Omit for your own workspace. Supply on every call for a teammate.",
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        }
+      },
+      "required": [
+        "accountId"
+      ]
+    },
+    "annotations": {
+      "title": "Read a sender's InMail credits",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   }
 ]
