@@ -4,9 +4,9 @@ These seven read-only lookups are available to enabled preview workspaces. Use t
 
 | Task | REST path after `/api/v1` | MCP tool | Example input |
 |---|---|---|---|
-| Find company domains | `POST /companies/domains` | `find_company_domains` | `{"name":"Linear"}` |
+| Find company domains | `POST /companies/domains` | `find_company_domains` | `{"name":"Datadog","limit":3}` |
 | Enrich a company | `POST /companies/enrich` | `enrich_company` | `{"domain":"linear.app"}` |
-| Find companies | `POST /companies/searches` | `find_companies` | `{"industry":"Software","country":"US","limit":5}` |
+| Find companies | `POST /companies/searches` | `find_companies` | `{"industry":"Software Development","country":"US","limit":2}` |
 | Find job openings | `POST /companies/jobs` | `find_job_openings` | `{"boardUrl":"https://jobs.ashbyhq.com/linear"}` |
 | Search a website | `POST /web/searches` | `search_web` | `{"domain":"linear.app","query":"enterprise security","limit":3}` |
 | Read a web page | `POST /web/read` | `read_web_page` | `{"url":"https://linear.app/pricing"}` |
